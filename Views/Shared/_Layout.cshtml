@@ -1,0 +1,51 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] | SkillMatch</title>
+    <link rel="stylesheet" href="~/css/site.css" />
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" href="@Url.Action("Index", "Home")">SkillMatch</a>
+        <nav>
+            @if (User.Identity != null && User.Identity.IsAuthenticated && User.IsInRole("Student"))
+            {
+                <a href="@Url.Action("Index", "Cv")">My CVs</a>
+                <a href="@Url.Action("Skills", "Cv")">My skills</a>
+                <a href="@Url.Action("Index", "SkillGap")">Skill gap</a>
+                <a href="@Url.Action("Index", "Internship")">Internships</a>
+                <a href="@Url.Action("Index", "Roadmap")">Roadmap</a>
+                <a href="@Url.Action("Profile", "Account")">Profile</a>
+            }
+            else if (User.Identity != null && User.Identity.IsAuthenticated && User.IsInRole("Admin"))
+            {
+                <a href="@Url.Action("Index", "Admin")">Internships</a>
+            }
+            else
+            {
+                <a href="@Url.Action("Login", "Account")">Log in</a>
+                <a href="@Url.Action("Register", "Account")">Register</a>
+            }
+        </nav>
+        @if (User.Identity != null && User.Identity.IsAuthenticated)
+        {
+            <form method="post" action="@Url.Action("Logout", "Account")">
+                @Html.AntiForgeryToken()
+                <button class="link-button" type="submit">Log out</button>
+            </form>
+        }
+    </header>
+    <main class="page">
+        @if (TempData["Message"] != null)
+        {
+            <p class="notice @(TempData["Ok"] as bool? == false ? "bad" : "good")">@TempData["Message"]</p>
+        }
+        @RenderBody()
+    </main>
+    <footer>SkillMatch career development platform. University project demo.</footer>
+    <script src="~/js/site.js"></script>
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

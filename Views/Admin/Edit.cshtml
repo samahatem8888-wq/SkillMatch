@@ -1,0 +1,34 @@
+@{
+    var editing = ViewBag.InternshipId != null;
+    ViewData["Title"] = editing ? "Edit internship" : "Add internship";
+    var skills = ViewBag.Skills as List<Skill> ?? new List<Skill>();
+    var selected = ViewBag.Selected as List<int> ?? new List<int>();
+}
+<h1>@(editing ? "Edit internship" : "Add internship")</h1>
+@if (ViewBag.Error != null)
+{
+    <p class="notice bad">@ViewBag.Error</p>
+}
+<form method="post" class="form">
+    @Html.AntiForgeryToken()
+    @if (editing)
+    {
+        <input type="hidden" name="id" value="@ViewBag.InternshipId" />
+    }
+    <label for="title">Title</label>
+    <input id="title" name="title" value="@ViewBag.TitleValue" maxlength="120" />
+    <label for="companyName">Company name</label>
+    <input id="companyName" name="companyName" value="@ViewBag.Company" maxlength="120" />
+    <label for="description">Description</label>
+    <textarea id="description" name="description" rows="5" maxlength="1000">@ViewBag.Description</textarea>
+    <label for="deadline">Deadline</label>
+    <input id="deadline" name="deadline" type="date" value="@ViewBag.Deadline" />
+    <fieldset>
+        <legend>Required skills</legend>
+        @foreach (var skill in skills)
+        {
+            <label class="check"><input type="checkbox" name="skillIds" value="@skill.SkillId" checked="@selected.Contains(skill.SkillId)" /> @skill.SkillName</label>
+        }
+    </fieldset>
+    <button class="button" type="submit">Save internship</button>
+</form>

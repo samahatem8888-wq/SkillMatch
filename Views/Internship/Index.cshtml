@@ -1,0 +1,31 @@
+@model List<InternshipMatch>
+@{
+    ViewData["Title"] = "Internships";
+    var hasSkills = ViewBag.HasSkills as bool? == true;
+}
+<h1>Internship recommendations</h1>
+<p>SkillMatch shows internships that share at least one skill with your saved profile. It does not submit an application.</p>
+@if (!hasSkills)
+{
+    <p class="notice">Save at least one skill to see internship matches.</p>
+}
+else if (Model.Count == 0)
+{
+    <p class="notice">No suitable internship matches are currently available.</p>
+}
+else
+{
+    <div class="stack">
+    @foreach (var match in Model)
+    {
+        <article class="panel">
+            <h2>@match.Internship.Title</h2>
+            <p><strong>@match.Internship.CompanyName</strong></p>
+            <p>@match.Internship.Description</p>
+            <p>Deadline: @(match.Internship.Deadline.HasValue ? match.Internship.Deadline.Value.ToString("dd MMM yyyy") : "Not set")</p>
+            <p>Matching skills: @string.Join(", ", match.MatchingSkills)</p>
+            <p>Required skills: @string.Join(", ", match.RequiredSkills)</p>
+        </article>
+    }
+    </div>
+}

@@ -1,0 +1,17 @@
+﻿@{
+    ViewData["Title"] = "Home";
+}
+<section class="hero">
+    <p class="eyebrow">Career development platform</p>
+    <h1>See your skills, the gaps, and a clear next step.</h1>
+    <p>SkillMatch helps a student upload a CV, confirm skills, compare them with a career path, find matching internships, and follow a learning roadmap.</p>
+    <p>
+        <a class="button" href="@Url.Action("Register", "Account")">Create a student account</a>
+        <a class="button secondary" href="@Url.Action("Login", "Account")">Log in</a>
+    </p>
+</section>
+<section class="cards">
+    <article><h2>CV and skills</h2><p>Upload a CV, review extracted skills, and keep one current CV.</p></article>
+    <article><h2>Skill gap</h2><p>Choose a career path and see required, matched, and missing skills.</p></article>
+    <article><h2>Internships and roadmap</h2><p>View matching internships and ordered steps for missing skills.</p></article>
+</section>

@@ -1,0 +1,63 @@
+@model List<UserSkill>
+@{
+    ViewData["Title"] = "My skills";
+    var catalogue = ViewBag.Catalogue as List<Skill> ?? new List<Skill>();
+    var savedIds = Model.Select(s => s.SkillId).ToHashSet();
+}
+<h1>My saved skills</h1>
+@if (Model.Count == 0)
+{
+    <p>You have no saved skills yet. Upload a CV or add a skill below.</p>
+}
+else
+{
+    <table>
+        <thead><tr><th>Skill</th><th>Proficiency</th><th></th></tr></thead>
+        <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Skill.SkillName</td>
+                <td>
+                    <form method="post" action="@Url.Action("UpdateSkill", "Cv")" class="inline">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="skillId" value="@item.SkillId" />
+                        <select name="proficiency">
+                            @foreach (var level in new[] { "Beginner", "Intermediate", "Advanced" })
+                            {
+                                <option selected="@(item.ProficiencyLevel == level)">@level</option>
+                            }
+                        </select>
+                        <button type="submit">Update</button>
+                    </form>
+                </td>
+                <td>
+                    <form method="post" action="@Url.Action("RemoveSkill", "Cv")">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="skillId" value="@item.SkillId" />
+                        <button type="submit">Remove</button>
+                    </form>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+}
+<h2>Add a skill</h2>
+<form method="post" action="@Url.Action("AddSkill", "Cv")" class="form">
+    @Html.AntiForgeryToken()
+    <label for="skillId">Skill</label>
+    <select id="skillId" name="skillId">
+        @foreach (var skill in catalogue.Where(s => !savedIds.Contains(s.SkillId)))
+        {
+            <option value="@skill.SkillId">@skill.SkillName</option>
+        }
+    </select>
+    <label for="proficiency">Proficiency</label>
+    <select id="proficiency" name="proficiency">
+        <option>Beginner</option>
+        <option selected>Intermediate</option>
+        <option>Advanced</option>
+    </select>
+    <button class="button" type="submit">Save skill</button>
+</form>

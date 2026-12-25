@@ -1,0 +1,42 @@
+@model GapResult
+@{
+    ViewData["Title"] = "Skill gap";
+    var careers = ViewBag.Careers as List<CareerPath> ?? new List<CareerPath>();
+}
+<h1>Skill gap analysis</h1>
+<form method="get" class="form">
+    <label for="careerId">Career path</label>
+    <select id="careerId" name="careerId">
+        <option value="">Choose a career path</option>
+        @foreach (var career in careers)
+        {
+            <option value="@career.CareerId" selected="@(Model != null && Model.CareerPath != null && Model.CareerPath.CareerId == career.CareerId)">@career.CareerName</option>
+        }
+    </select>
+    <button class="button" type="submit">Analyse</button>
+</form>
+@if (Model != null)
+{
+    if (Model.CareerPath == null)
+    {
+        <p class="notice bad">Please choose a career path.</p>
+    }
+    else if (Model.NoSavedSkills)
+    {
+        <p class="notice">You have no saved skills yet. Upload a CV or add skills before running the analysis.</p>
+    }
+    else if (Model.NoRequiredSkills)
+    {
+        <p class="notice">This career path has no required skills defined.</p>
+    }
+    else
+    {
+        <h2>@Model.CareerPath.CareerName</h2>
+        <p>@Model.CareerPath.Description</p>
+        <div class="cards">
+            <article><h3>Required</h3><ul>@foreach (var skill in Model.Required) { <li>@skill.SkillName</li> }</ul></article>
+            <article><h3>Matched</h3><ul>@foreach (var skill in Model.Matched) { <li>@skill.SkillName</li> }</ul></article>
+            <article><h3>Missing</h3><ul>@foreach (var skill in Model.Missing) { <li>@skill.SkillName</li> }</ul></article>
+        </div>
+    }
+}

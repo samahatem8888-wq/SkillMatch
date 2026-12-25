@@ -1,0 +1,17 @@
+@model User
+@{
+    ViewData["Title"] = "Profile";
+}
+<h1>Your profile</h1>
+@if (ViewBag.Message != null)
+{
+    <p class="notice @(ViewBag.Ok == true ? "good" : "bad")">@ViewBag.Message</p>
+}
+<p>Email: @Model.Email</p>
+<p>Role: @Model.Role</p>
+<form method="post" class="form">
+    @Html.AntiForgeryToken()
+    <label for="name">Full name</label>
+    <input id="name" name="name" value="@Model.Name" maxlength="80" />
+    <button class="button" type="submit">Save profile</button>
+</form>

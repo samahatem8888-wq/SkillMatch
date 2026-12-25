@@ -1,0 +1,36 @@
+@model List<Roadmap>
+@{
+    ViewData["Title"] = "Roadmap";
+    var careers = ViewBag.Careers as List<CareerPath> ?? new List<CareerPath>();
+}
+<h1>Learning roadmap</h1>
+<p>A roadmap lists one ordered step for each skill that is missing for the selected career path. SkillMatch does not host courses.</p>
+<form method="post" action="@Url.Action("Create", "Roadmap")" class="form">
+    @Html.AntiForgeryToken()
+    <label for="careerId">Career path</label>
+    <select id="careerId" name="careerId">
+        @foreach (var career in careers)
+        {
+            <option value="@career.CareerId">@career.CareerName</option>
+        }
+    </select>
+    <button class="button" type="submit">Create roadmap</button>
+</form>
+<h2>Saved roadmaps</h2>
+@if (Model.Count == 0)
+{
+    <p>You have no saved roadmaps yet.</p>
+}
+else
+{
+    <ul>
+    @foreach (var roadmap in Model)
+    {
+        <li>
+            <a href="@Url.Action("Details", "Roadmap", new { id = roadmap.RoadmapId })">@roadmap.CareerPath.CareerName</a>
+            · @roadmap.CreationDate.ToString("dd MMM yyyy")
+            · @roadmap.Steps.Count step(s)
+        </li>
+    }
+    </ul>
+}

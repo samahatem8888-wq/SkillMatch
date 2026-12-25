@@ -1,0 +1,16 @@
+@model Roadmap
+@{
+    ViewData["Title"] = "Roadmap details";
+}
+<h1>@Model.CareerPath.CareerName roadmap</h1>
+<p>Created @Model.CreationDate.ToString("dd MMM yyyy")</p>
+<ol>
+@foreach (var step in Model.Steps.OrderBy(s => s.StepOrder))
+{
+    <li>
+        <strong>@step.StepTitle</strong>
+        <p>@step.Description</p>
+    </li>
+}
+</ol>
+<p><a href="@Url.Action("Index", "Roadmap")">Back to roadmaps</a></p>

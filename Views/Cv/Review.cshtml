@@ -1,0 +1,38 @@
+@{
+    ViewData["Title"] = "Review skills";
+    var cv = ViewBag.Cv as Cv;
+    var candidates = ViewBag.Candidates as List<string> ?? new List<string>();
+    var catalogue = ViewBag.Catalogue as List<Skill> ?? new List<Skill>();
+}
+<h1>Review skills from @cv.FileName</h1>
+<p>Extracted skills are not saved until you confirm them. Uncheck a skill to reject it. You can also add another skill from the list.</p>
+@if (candidates.Count == 0)
+{
+    <p class="notice">No catalogue skills were found in this CV. You can still add skills below.</p>
+}
+<form method="post" action="@Url.Action("Confirm", "Cv")" class="form">
+    @Html.AntiForgeryToken()
+    <input type="hidden" name="id" value="@cv.CvId" />
+    <fieldset>
+        <legend>Extracted skills</legend>
+        @foreach (var skill in catalogue.Where(s => candidates.Contains(s.SkillName)))
+        {
+            <label class="check"><input type="checkbox" name="skillIds" value="@skill.SkillId" checked /> @skill.SkillName</label>
+        }
+    </fieldset>
+    <label for="extraSkill">Add another skill</label>
+    <select id="extraSkill" name="extraSkill">
+        <option value="">None</option>
+        @foreach (var skill in catalogue.Where(s => !candidates.Contains(s.SkillName)))
+        {
+            <option value="@skill.SkillId">@skill.SkillName</option>
+        }
+    </select>
+    <label for="proficiency">Proficiency for the skills you save</label>
+    <select id="proficiency" name="proficiency">
+        <option>Beginner</option>
+        <option selected>Intermediate</option>
+        <option>Advanced</option>
+    </select>
+    <button class="button" type="submit">Save confirmed skills</button>
+</form>

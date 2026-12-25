@@ -1,0 +1,28 @@
+@{
+    ViewData["Title"] = "Register";
+}
+<h1>Create a student account</h1>
+<p>Admin accounts are not created from this page.</p>
+@if (ViewBag.Error != null)
+{
+    <p class="notice bad">@ViewBag.Error</p>
+}
+<form method="post" class="form" id="register-form" novalidate>
+    @Html.AntiForgeryToken()
+    <label for="name">Full name</label>
+    <input id="name" name="name" value="@ViewBag.Name" maxlength="80" />
+    <p class="field-error" id="error-name"></p>
+    <label for="email">Email</label>
+    <input id="email" name="email" value="@ViewBag.Email" maxlength="120" />
+    <p class="field-error" id="error-email"></p>
+    <label for="password">Password</label>
+    <input id="password" name="password" type="password" maxlength="50" />
+    <p class="field-error" id="error-password"></p>
+    <label for="confirmPassword">Confirm password</label>
+    <input id="confirmPassword" name="confirmPassword" type="password" maxlength="50" />
+    <p class="field-error" id="error-confirm"></p>
+    <button class="button" type="submit">Register</button>
+</form>
+@section Scripts {
+    <script src="~/js/account.js"></script>
+}
