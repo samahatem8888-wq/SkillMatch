@@ -29,8 +29,8 @@ Admin login:
 **Expected:** the page stays on Register and shows messages for the name, email, and password.
 
 3. Register with:
-   - name: `Hana Student`
-   - email: `hana.student@example.com`
+   - name: `Test Student`
+   - email: `student@example.com`
    - password: `Skill1`
    - confirm password: `Skill1`
 
@@ -66,7 +66,7 @@ There is no Register link for an Admin account.
 Create a text file named `cv.txt` containing:
 
 ```text
-Hana Student
+Test Student
 Skills: HTML, CSS, JavaScript, Git
 ```
 
